@@ -3,22 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="找不到這個頁面。回到 Josh Chen 的首頁，繼續瀏覽 IT 基礎架構與資訊安全相關內容。">
+  <meta name="description" content="找不到這個頁面。回到 Josh Chen 的首頁。 Page not found. Return to Josh Chen's homepage.">
   <meta name="robots" content="noindex">
-  <title>找不到頁面｜Josh Chen</title>
+  <title>找不到頁面 / Page Not Found｜Josh Chen</title>
+  <script>
+    const path = location.pathname;
+    const englishRoute = path.lastIndexOf('/en/');
+    const segments = path.split('/').filter(Boolean);
+    const rootPages = ['404.html', 'index.html', 'contact.html', 'maintenance.html'];
+    const isGitHubProjectPage = location.hostname.endsWith('.github.io')
+      && segments.length > 0
+      && !rootPages.includes(segments[0]);
+    const siteRoot = location.protocol === 'file:'
+      ? new URL('.', location.href).href
+      : englishRoute >= 0
+        ? path.slice(0, englishRoute + 1)
+        : isGitHubProjectPage
+          ? `/${segments[0]}/`
+          : '/';
+    const base = document.createElement('base');
+    base.href = siteRoot;
+    document.head.append(base);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="/css/404.css">
+  <link rel="stylesheet" href="css/404.css">
 </head>
 <body>
   <header class="topbar">
     <div class="shell nav">
-      <a class="brand" href="/index.html" aria-label="回到 Josh 個人首頁"><span class="brand-mark">JC</span><span>JOSH / IT OPS</span></a>
+      <a class="brand" href="index.html" aria-label="回到 Josh 個人首頁 / Back to Josh's homepage"><span class="brand-mark">JC</span><span>JOSH / IT OPS</span></a>
       <div class="nav-actions">
-        <a class="icon-button language-link" href="/en/404.html" lang="en" aria-label="Switch to English">EN</a>
         <button class="icon-button" id="themeToggle" type="button" aria-label="切換深色主題"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
       </div>
     </div>
@@ -35,11 +53,15 @@
         <p class="eyebrow">SYSTEM / PAGE NOT FOUND</p>
         <h1 id="errorTitle">這個頁面，<br><span>好像迷路了。</span></h1>
         <p class="lede">你要找的頁面不存在或已經移動。別擔心，回到首頁就能重新開始。</p>
-        <a class="button button-primary" href="/index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> 回到首頁</a>
+        <p class="lede" lang="en"><strong>This page seems to be lost.</strong><br>The page you're looking for doesn't exist or may have moved. No worries — head back home and start again.</p>
+        <div class="home-actions" aria-label="選擇首頁語言 / Choose homepage language">
+          <a class="button button-primary" href="index.html" lang="zh-Hant"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> 回到中文首頁</a>
+          <a class="button button-secondary" href="en/index.html" lang="en"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to English home</a>
+        </div>
       </div>
     </section>
   </main>
   <footer><div class="shell footer-inner"><span>© 2026 Josh Chen</span><span>IT Infrastructure &amp; Security</span></div></footer>
-  <script src="/js/404.js" defer></script>
+  <script src="js/404.js" defer></script>
 </body>
 </html>
