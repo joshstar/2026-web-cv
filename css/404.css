@@ -56,6 +56,9 @@ h1 span { color: var(--accent-strong); }
 .button { display: inline-flex; min-height: 46px; align-items: center; gap: 10px; padding: 12px 18px; border: 1px solid transparent; border-radius: 7px; font-size: 14px; font-weight: 600; transition: transform .2s, background .2s; }
 .button:hover { transform: translateY(-2px); background: #a8e65c; }
 .button-primary { background: var(--accent); color: var(--ink); }
+.button-secondary { border-color: var(--line); background: transparent; color: var(--text); }
+.button-secondary:hover { background: var(--paper-deep); }
+.home-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 footer { padding: 24px 0; background: var(--paper-deep); color: var(--muted); font-size: 12px; }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 
